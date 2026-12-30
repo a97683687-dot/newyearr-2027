@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>с новым годом</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #181024 0%, #06040a 70%);
+      color: #f3eff7;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 18px;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(18, 14, 28, 0.9);
+      border: 1px solid rgba(255, 70, 140, 0.35);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 0 38px rgba(255, 45, 130, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #ff7eb3;
+      background: rgba(255, 70, 140, 0.12);
+      border: 1px solid rgba(255, 70, 140, 0.3);
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .scene {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .twinkle {
+      animation: blink 1.6s infinite alternate ease-in-out;
+    }
+    .twinkle.d2 { animation-delay: 0.5s; }
+    .twinkle.d3 { animation-delay: 1s; }
+    @keyframes blink {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+    .wave {
+      transform-origin: 184px 104px;
+      animation: waveArm 1.4s infinite ease-in-out alternate;
+    }
+    @keyframes waveArm {
+      from { transform: rotate(-10deg); }
+      to { transform: rotate(18deg); }
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      text-shadow: 0 0 16px rgba(255, 70, 140, 0.55);
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2e88, #8e2de2);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 46, 136, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .gift-box {
+      display: none;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      animation: fadeUp 0.5s ease forwards;
+      text-align: left;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .gift-box::-webkit-scrollbar {
+      width: 4px;
+    }
+    .gift-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 70, 140, 0.4);
+      border-radius: 4px;
+    }
+    .gift-box.show { display: block; }
+    .msg {
+      font-size: 14px;
+      line-height: 1.62;
+      color: #f6f2fa;
+      margin-bottom: 12px;
+    }
+    .ps {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      color: #ff8fb8;
+      background: rgba(255, 46, 136, 0.12);
+      border: 1px solid rgba(255, 70, 140, 0.25);
+      padding: 12px 10px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="card">
+    <div class="badge">2027 EDITION</div>
+
+    <svg class="scene" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="120" cy="136" rx="95" ry="8" fill="rgba(255,46,136,0.18)"/>
+
+      <rect x="114" y="114" width="12" height="22" rx="3" fill="#3a2335"/>
+      <polygon points="120,44 74,116 166,116" fill="#182b3a" stroke="#ff2e88" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="120,28 84,84 156,84" fill="#1e3547" stroke="#ff5fa2" stroke-width="1.5" stroke-linejoin="round"/>
+      <polygon points="120,16 96,54 144,54" fill="#254257" stroke="#ff9ec7" stroke-width="1.5" stroke-linejoin="round"/>
+
+      <polygon class="twinkle" points="120,5 123,12 131,12 125,17 127,24 120,20 113,24 115,17 109,12 117,12" fill="#ffd166"/>
+
+      <circle class="twinkle" cx="109" cy="46" r="2.8" fill="#ff2e88"/>
+      <circle class="twinkle d2" cx="131" cy="43" r="2.8" fill="#ffd166"/>
+      <circle class="twinkle d3" cx="102" cy="72" r="3" fill="#a855f7"/>
+      <circle class="twinkle" cx="120" cy="68" r="3" fill="#ff9ec7"/>
+      <circle class="twinkle d2" cx="139" cy="74" r="3" fill="#38bdf8"/>
+      <circle class="twinkle d3" cx="95" cy="102" r="3.2" fill="#ffd166"/>
+      <circle class="twinkle" cx="115" cy="96" r="3.2" fill="#ff2e88"/>
+      <circle class="twinkle d2" cx="134" cy="104" r="3.2" fill="#ff9ec7"/>
+      <circle class="twinkle d3" cx="148" cy="100" r="3" fill="#a855f7"/>
+
+      <g stroke="#f6f2fa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="52" cy="84" r="9" fill="#181024" stroke="#ff7eb3"/>
+        <line x1="52" y1="93" x2="52" y2="117"/>
+        <line x1="52" y1="101" x2="40" y2="110"/>
+        <line x1="52" y1="101" x2="64" y2="108"/>
+        <line x1="52" y1="117" x2="44" y2="135"/>
+        <line x1="52" y1="117" x2="60" y2="135"/>
+      </g>
+
+      <g stroke="#f6f2fa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="188" cy="84" r="9" fill="#181024" stroke="#a855f7"/>
+        <line x1="188" y1="93" x2="188" y2="117"/>
+        <line class="wave" x1="184" y1="102" x2="170" y2="90"/>
+        <line x1="188" y1="101" x2="200" y2="111"/>
+        <line x1="188" y1="117" x2="180" y2="135"/>
+        <line x1="188" y1="117" x2="196" y2="135"/>
+      </g>
+    </svg>
+
+    <h1>с новым годом, бро</h1>
+    <button id="openBtn">открыть подарок</button>
+
+    <div class="gift-box" id="giftBox">
+      <p class="msg">
+        с новым годом, бро, ну че, старый год можно смело отправлять нахуй, с его лагами, тупыми сливами и всей той хуйней, что мотала нервы, пусть он забирает с собой весь этот мусорный движ, усталость и людей, от которых толку ноль
+      </p>
+      <p class="msg">
+        в новом году желаю, чтобы все шло вообще по другому, без тормозов, без дешевых подстав и без чувства, что тебя где то наебали, чтобы бабки водились, а не таяли еще до того, как ты успел подумать, куда их слить, чтобы здоровье не подводило, силы держали любой темп, а голова была ясной даже после самых жестких ночей
+      </p>
+      <p class="msg">
+        пусть рядом будут только свои, те, с кем не надо включать маску и объяснять очевидное, в личке чтобы без мозгоебства и драм, в делах чтобы залетало с первого раза, а если где то и придется въебывать, то хотя бы за реальный результат, а не за спасибо
+      </p>
+      <p class="msg">
+        отдельно вам с настей счастья, тепла, чтоб без ссор по мелочам, уважения, уюта и чтоб вы реально берегли друг друга, пусть у вас все складывается красиво и по любви
+      </p>
+      <p class="msg">
+        и знай, я всегда буду рядом, мы пройдем все вместе, любую хуйню разгребем, короче, пусть этот год будет тупо жирнее, спокойнее и злее в хорошем смысле, пусть еще и пиписька вырастет так, чтобы сам охуел, больше побед, больше угара, меньше хуйни, мы еще свое заберем
+      </p>
+      <div class="ps">
+        с новым годом родненький🫂❤️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const box = document.getElementById("giftBox");
+
+    btn.addEventListener("click", () => {
+      box.classList.add("show");
+      btn.textContent = "открыто ✓";
+      btn.disabled = true;
+      btn.style.opacity = "0.75";
+      burstConfetti();
+    });
+
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1 + Math.random() * 2.5,
+      s: 0.4 + Math.random() * 1.1
+    }));
+
+    const sparks = [];
+    function burstConfetti() {
+      for (let i = 0; i < 45; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const v = 2 + Math.random() * 5;
+        sparks.push({
+          x: w / 2,
+          y: h / 2,
+          vx: Math.cos(a) * v,
+          vy: Math.sin(a) * v - 1.5,
+          life: 1,
+          color: ["#ff2e88", "#ff9ec7", "#a855f7", "#ffffff"][i % 4]
+        });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      for (const f of flakes) {
+        f.y += f.s;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life -= 0.018;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 5, 5);
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
+
